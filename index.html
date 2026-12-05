@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Five full-stack case studies from saikr72, covering AI workflows, procurement, Laravel queues and search analytics.">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>saikr72 · Developer Portfolio</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell">
+    <a class="wordmark" href="#main">saikr72</a>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="https://github.com/saikr72">GitHub profile ↗</a></nav>
+  </div></header>
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="headline">
+      <h1 id="headline">Full-stack<br>developer portfolio</h1>
+      <p>Five case studies in building, testing, and running software locally. Explore how the apps handle real workflows, from supplier bidding to queue recovery.</p>
+      <a class="hero-link" href="#projects">Explore the projects ↓</a>
+    </section>
+    <section class="work" id="projects" aria-labelledby="project-heading">
+      <div class="shell">
+        <div class="section-head"><h2 id="project-heading">Projects</h2>
+          <div class="filters" role="group" aria-label="Filter projects" hidden>
+            <button type="button" data-filter="All" aria-pressed="true">All</button>
+            <button type="button" data-filter="Tooling" aria-pressed="false">Tooling</button>
+            <button type="button" data-filter="Workflows" aria-pressed="false">Workflows</button>
+            <button type="button" data-filter="Search" aria-pressed="false">Search</button>
+          </div>
+        </div>
+        <p class="sr-only" data-result-count role="status"></p>
+        <div class="projects-grid">
+<article class="project" id="docker-ai-app-starter" data-scope="Tooling">
+  <img src="/web/images/prompt-workbench.png" alt="Prompt editor beside mock output and recent run history" loading="lazy" width="1360" height="900">
+  <div class="project-copy">
+    <p class="stack">Node.js · React · SQLite · Docker</p>
+    <h3>Prompt Workbench</h3>
+    <p>A Docker-first starter for authenticated AI-shaped workflows with a repeatable, offline provider.</p>
+    <details>
+      <summary>Read case study<span class="sr-only"> for Prompt Workbench</span></summary>
+      <dl>
+        <div><dt>Implementation</dt><dd>A single service serves the UI and a password-protected API. It creates the database, seeds an example and records each run in a persistent volume.</dd></div>
+        <div><dt>Design decision</dt><dd>The mock returns the first 24 words. That makes demonstrations reproducible without paid credits.</dd></div>
+        <div><dt>Verified locally</dt><dd>The production container served the built interface. Browser tests covered sign-in and prompt history, and runs survived container recreation.</dd></div>
+      </dl>
+    </details>
+  </div>
+</article>
+<article class="project" id="ai-learning-assessment-platform" data-scope="Workflows">
+  <img src="/web/images/study-bench.png" alt="Assessment results showing a score, practice advice and explanations" loading="lazy" width="1360" height="900">
+  <div class="project-copy">
+    <p class="stack">React · TypeScript · Node.js · SQLite</p>
+    <h3>Study Bench</h3>
+    <p>An assessment workspace that grades practice quizzes and turns missed answers into specific feedback.</p>
+    <details>
+      <summary>Read case study<span class="sr-only"> for Study Bench</span></summary>
+      <dl>
+        <div><dt>Implementation</dt><dd>The server keeps answer keys out of quiz responses, scores submissions, and snapshots explanations so old attempts remain readable.</dd></div>
+        <div><dt>Design decision</dt><dd>Two versioned quizzes and a deterministic coach keep the local learning flow independent of external APIs.</dd></div>
+        <div><dt>Verified locally</dt><dd>The browser flow submitted and scored a quiz, opened its review, retried it and reopened the saved attempt.</dd></div>
+      </dl>
+    </details>
+  </div>
+</article>
+<article class="project" id="b2b-procurement-rfq-engine" data-scope="Workflows">
+  <img src="/web/images/supply-desk.png" alt="Buyer dashboard comparing two supplier bids after an award" loading="lazy" width="1360" height="900">
+  <div class="project-copy">
+    <p class="stack">React · TypeScript · Node.js · SQLite</p>
+    <h3>Supply Desk</h3>
+    <p>A role-aware procurement workspace with a complete request-to-award workflow.</p>
+    <details>
+      <summary>Read case study<span class="sr-only"> for Supply Desk</span></summary>
+      <dl>
+        <div><dt>Implementation</dt><dd>Supplier requests are scoped to their own quotes. The buyer compares totals in exact integer cents and records a single award after closing.</dd></div>
+        <div><dt>Design decision</dt><dd>Single-item USD requests and predefined suppliers keep this release focused on access boundaries and workflow transitions.</dd></div>
+        <div><dt>Verified locally</dt><dd>Tests exercised both suppliers and the buyer. A concurrent award attempt was rejected and the selected award survived recreation.</dd></div>
+      </dl>
+    </details>
+  </div>
+</article>
+<article class="project" id="laravel-audit-queue-monitor" data-scope="Tooling">
+  <img src="/web/images/queue-ledger.png" alt="Laravel audit timeline showing failure, retry and completion" loading="lazy" width="1360" height="900">
+  <div class="project-copy">
+    <p class="stack">PHP · Laravel · Blade · SQLite</p>
+    <h3>Queue Ledger</h3>
+    <p>A Laravel monitor that shows what happened to a queued audit and lets an operator retry a failure.</p>
+    <details>
+      <summary>Read case study<span class="sr-only"> for Queue Ledger</span></summary>
+      <dl>
+        <div><dt>Implementation</dt><dd>Separate web and worker containers share a database. Job generation checks prevent stale work from overwriting a newer retry.</dd></div>
+        <div><dt>Design decision</dt><dd>A simulated audit fails once so the same recovery behavior can be demonstrated on any local machine.</dd></div>
+        <div><dt>Verified locally</dt><dd>The HTTP smoke test used the real worker, failed the first attempt, retried successfully and preserved the activity timeline.</dd></div>
+      </dl>
+    </details>
+  </div>
+</article>
+<article class="project" id="hybrid-search-analytics" data-scope="Search">
+  <img src="/web/images/relevance-lab.png" alt="Concept search result for outage with separate ranking signals" loading="lazy" width="1360" height="900">
+  <div class="project-copy">
+    <p class="stack">React · TypeScript · Node.js · SQLite</p>
+    <h3>Relevance Lab</h3>
+    <p>A search experiment that compares exact matches with concept ranking and measures result engagement.</p>
+    <details>
+      <summary>Read case study<span class="sr-only"> for Relevance Lab</span></summary>
+      <dl>
+        <div><dt>Implementation</dt><dd>An exact-term scorer and a deterministic concept vector can run separately or as a hybrid. The analytics view reports modes, zero-result rates and result opens.</dd></div>
+        <div><dt>Design decision</dt><dd>A six-document corpus and curated aliases make ranking changes inspectable. Raw query text stays out of stored telemetry.</dd></div>
+        <div><dt>Verified locally</dt><dd>A browser search for outage returned the incident checklist in Concept mode. Analytics survived container recreation.</dd></div>
+      </dl>
+    </details>
+  </div>
+</article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell"><span>saikr72</span><a href="https://github.com/saikr72">Find me on GitHub ↗</a></div></footer>
+  <script type="module" src="/web/main.tsx"></script>
+</body>
+</html>
