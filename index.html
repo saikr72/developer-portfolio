@@ -32,6 +32,39 @@
         </div>
         <p class="sr-only" data-result-count role="status"></p>
         <div class="projects-grid">
+<article class="project" id="b2b-procurement-rfq-engine" data-scope="Workflows">
+  <div class="spotlight">
+    <img src="/web/images/supply-desk.png" alt="Supply Desk dashboard showing two awards worth $1,420.50 and a $22.50 premium for faster delivery" width="1360" height="960">
+    <div class="project-copy">
+      <p class="stack">Featured project · v0.2.0</p>
+      <h3>Supply Desk</h3>
+      <p>Is getting a shipment three days earlier worth $22.50? I built Supply Desk to help buyers compare supplier quotes, flag delivery risks and explain who won.</p>
+      <p class="stack">React · TypeScript · Node.js · SQLite · Docker</p>
+      <div class="source-links">
+        <a class="hero-link" href="https://github.com/saikr72/b2b-procurement-rfq-engine">View on GitHub ↗</a>
+        <a href="https://github.com/saikr72/b2b-procurement-rfq-engine/releases/tag/v0.2.0">Release notes ↗</a>
+      </div>
+    </div>
+  </div>
+  <details>
+    <summary>Read case study<span class="sr-only"> for Supply Desk</span></summary>
+    <div class="evidence">
+      <figure>
+        <figcaption><strong>Compare cost and delivery</strong>In this demo, Summit can deliver in five days but exceeds the $460 budget by $12.50. Harbor costs less but misses the six-day limit by two days. Changing the weights changes the ranking while both warnings stay visible.</figcaption>
+        <img src="/web/images/supply-scorecard.png" alt="At 60% cost and 40% delivery, Summit scores 97.1 and Harbor scores 85.0" loading="lazy" width="826" height="630">
+      </figure>
+      <figure>
+        <figcaption><strong>Trace the award</strong>The buyer chose Summit at $472.50 over Harbor at $450 for earlier delivery. The audit trail connects that rationale to the original bids. The dashboard shows the premium separately from estimated savings against the highest quote.</figcaption>
+        <img src="/web/images/supply-history.png" alt="Buyer timeline showing both quoted totals, the close of bidding and the confirmed award to Summit" loading="lazy" width="826" height="768">
+      </figure>
+    </div>
+    <dl>
+      <div><dt>Implementation</dt><dd>Suppliers preview PDF and Excel (.xlsx) quotes in their browser. Only confirmed values reach the server. Buyers can request a GPT-6.3 Astra comparison or an editable negotiation email using numbered quote totals and lead times.</dd></div>
+      <div><dt>Design decision</dt><dd>Only buyers can award a request. SQLite saves the award and its audit entry in one transaction, so a failed history write also cancels the award.</dd></div>
+      <div><dt>Verified locally</dt><dd>All 17 tests passed, including supplier isolation and competing award attempts. The Docker browser test covered both import formats. AI checks used simulated responses.</dd></div>
+    </dl>
+  </details>
+</article>
 <article class="project" id="docker-ai-app-starter" data-scope="Tooling">
   <img src="/web/images/prompt-workbench.png" alt="Prompt editor beside mock output and recent run history" loading="lazy" width="1360" height="900">
   <div class="project-copy">
@@ -64,22 +97,7 @@
     </details>
   </div>
 </article>
-<article class="project" id="b2b-procurement-rfq-engine" data-scope="Workflows">
-  <img src="/web/images/supply-desk.png" alt="Buyer dashboard comparing two supplier bids after an award" loading="lazy" width="1360" height="900">
-  <div class="project-copy">
-    <p class="stack">React · TypeScript · Node.js · SQLite</p>
-    <h3>Supply Desk</h3>
-    <p>A role-aware procurement workspace with a complete request-to-award workflow.</p>
-    <details>
-      <summary>Read case study<span class="sr-only"> for Supply Desk</span></summary>
-      <dl>
-        <div><dt>Implementation</dt><dd>Supplier requests are scoped to their own quotes. The buyer compares totals in exact integer cents and records a single award after closing.</dd></div>
-        <div><dt>Design decision</dt><dd>Single-item USD requests and predefined suppliers keep this release focused on access boundaries and workflow transitions.</dd></div>
-        <div><dt>Verified locally</dt><dd>Tests exercised both suppliers and the buyer. A concurrent award attempt was rejected and the selected award survived recreation.</dd></div>
-      </dl>
-    </details>
-  </div>
-</article>
+
 <article class="project" id="laravel-audit-queue-monitor" data-scope="Tooling">
   <img src="/web/images/queue-ledger.png" alt="Laravel audit timeline showing failure, retry and completion" loading="lazy" width="1360" height="900">
   <div class="project-copy">

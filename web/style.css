@@ -37,3 +37,17 @@ footer { border-top: 1px solid #b8ae9d; background: #ebe0cf; }
 .skip:focus { position: fixed; z-index: 2; top: .7rem; left: .7rem; background: white; padding: .5rem; }
 @media (max-width: 680px) { .projects-grid { grid-template-columns: minmax(0,1fr); } }
 
+
+#b2b-procurement-rfq-engine { grid-column: 1 / -1; }
+.spotlight, .evidence { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+.spotlight .project-copy { padding: clamp(1.2rem, 3.2vw, 3rem); }
+.spotlight h3 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.spotlight img, .evidence img { aspect-ratio: auto; border: 0; }
+.source-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; font-weight: 700; }
+.spotlight + details { border-top: 1px solid #b8ae9d; padding: 1rem clamp(1rem, 3vw, 2rem); }
+.evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; margin-block: 1.5rem; }
+.evidence figure { margin: 0; }
+.evidence strong { display: block; font-size: 1.18rem; margin-bottom: .4rem; }
+.evidence img { margin-top: 1rem; padding: .7rem; border: 1px solid #cdc3b4; background: white; }
+.spotlight + details dl { max-width: 80ch; }
+@media (max-width: 850px) { .spotlight, .evidence { grid-template-columns: minmax(0,1fr); } }
